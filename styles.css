@@ -1,0 +1,874 @@
+/* ============================================
+   Perfumería Islas Canarias - Styles
+   ============================================ */
+
+:root {
+    --primary: #1a1a2e;
+    --secondary: #16213e;
+    --accent: #e94560;
+    --bg: #0f0f1a;
+    --bg-alt: #1a1a2e;
+    --text: #f0f0f0;
+    --text-muted: rgba(240, 240, 240, 0.6);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --glow-color: rgba(233, 69, 96, 0.15);
+    --header-bg: rgba(15, 15, 26, 0.85);
+    --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background-color var(--transition), color var(--transition);
+    line-height: 1.6;
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background var(--transition);
+}
+
+.header__logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.header__logo-accent {
+    color: var(--accent);
+}
+
+.header__nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.header__link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.header__link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.header__link:hover {
+    color: var(--text);
+}
+
+.header__link:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, var(--glow-color) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 0, 0, 0.3) 0%, transparent 50%),
+                var(--bg);
+    transition: background var(--transition);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.hero__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.hero__title-accent {
+    background: linear-gradient(135deg, var(--accent), #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero__subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 0.5s forwards;
+}
+
+.hero__cta {
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 0.7s forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+    z-index: -1;
+}
+
+.hero__cta:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.hero__cta:hover {
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.hero__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    animation: bounce 2s infinite;
+    cursor: default;
+}
+
+/* ============================================
+   Mapa Section
+   ============================================ */
+
+.mapa-section {
+    padding: 6rem 2rem;
+    position: relative;
+}
+
+.mapa-section__container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.mapa-section__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.5rem;
+}
+
+.mapa-section__desc {
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 3rem;
+}
+
+.mapa-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.mapa {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.mapa__base path {
+    fill: rgba(255, 255, 255, 0.03);
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+.mapa__isla {
+    cursor: pointer;
+}
+
+.mapa__isla:hover .mapa__isla-hit {
+    fill: rgba(255, 255, 255, 0.15);
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 4 2;
+}
+
+.mapa__isla.active .mapa__isla-hit {
+    fill: rgba(255, 255, 255, 0.2);
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.mapa__isla-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 0;
+    transition: all 0.3s ease;
+    pointer-events: all;
+}
+
+.mapa__isla-label {
+    fill: var(--text);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.8), 0 0 12px rgba(0,0,0,0.5);
+}
+
+.mapa__isla-perfume {
+    fill: var(--accent);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.8), 0 0 12px rgba(0,0,0,0.5);
+}
+
+.mapa__isla:hover .mapa__isla-perfume,
+.mapa__isla.active .mapa__isla-perfume {
+    opacity: 1;
+}
+
+/* ============================================
+   Fragancias Section
+   ============================================ */
+
+.fragancias-section {
+    padding: 6rem 2rem;
+    position: relative;
+}
+
+.fragancias-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.3;
+}
+
+.fragancias-section__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.fragancias-section__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.fragancias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.fragancia-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all var(--transition);
+    cursor: pointer;
+    position: relative;
+}
+
+.fragancia-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.fragancia-card__visual {
+    position: relative;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--card-color);
+    background-image: var(--card-img);
+    background-size: cover;
+    background-position: center;
+}
+
+.fragancia-card__visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, var(--card-color) 90%);
+    z-index: 1;
+    opacity: 0.8;
+}
+
+.fragancia-card__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, var(--card-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.fragancia-card:hover .fragancia-card__glow {
+    opacity: 1;
+}
+
+.fragancia-card__isla {
+    position: relative;
+    z-index: 2;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+}
+
+.fragancia-card__nombre {
+    position: relative;
+    z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.fragancia-card__info {
+    padding: 1.5rem;
+}
+
+.fragancia-card__tema {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.fragancia-card__notas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nota {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nota:last-child {
+    border-bottom: none;
+}
+
+.nota__tipo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    flex-shrink: 0;
+    width: 70px;
+}
+
+.nota__valor {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+/* ============================================
+   Contacto Section
+   ============================================ */
+
+.contacto-section {
+    padding: 6rem 2rem;
+    position: relative;
+}
+
+.contacto-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.3;
+}
+
+.contacto-section__container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contacto-section__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.5rem;
+}
+
+.contacto-section__desc {
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 3rem;
+}
+
+.contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contacto-form__group {
+    width: 100%;
+}
+
+.contacto-form__input,
+.contacto-form__textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.contacto-form__input:focus,
+.contacto-form__textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+.contacto-form__input::placeholder,
+.contacto-form__textarea::placeholder {
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.contacto-form__textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contacto-form__btn {
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s;
+    align-self: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contacto-form__btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+    z-index: -1;
+}
+
+.contacto-form__btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.contacto-form__btn:hover {
+    color: #fff;
+    border-color: var(--accent);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer__text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+.modal {
+    background: var(--bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    max-width: 480px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal__close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+    line-height: 1;
+}
+
+.modal__close:hover {
+    opacity: 1;
+}
+
+.modal__bar {
+    height: 8px;
+    width: 100%;
+    background: var(--accent);
+    border-radius: 16px 16px 0 0;
+}
+
+.modal__body {
+    padding: 2.5rem;
+}
+
+.modal__isla {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.modal__nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+}
+
+.modal__tema {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+}
+
+.modal__notas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+}
+
+.modal__notas .nota {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.modal__notas .nota:last-child {
+    border-bottom: none;
+}
+
+.modal__notas .nota__tipo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    flex-shrink: 0;
+    width: 75px;
+}
+
+.modal__notas .nota__valor {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+@media (max-width: 480px) {
+    .modal__body {
+        padding: 1.5rem;
+    }
+
+    .modal__nombre {
+        font-size: 1.3rem;
+    }
+
+    .modal__notas .nota {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .modal__notas .nota__tipo {
+        width: auto;
+    }
+
+    .modal__notas .nota__valor {
+        text-align: left;
+    }
+}
+
+/* ============================================
+   Active island card highlight
+   ============================================ */
+
+.fragancia-card.highlighted {
+    border-color: var(--accent);
+    box-shadow: 0 0 40px rgba(233, 69, 96, 0.15);
+    transform: translateY(-4px);
+}
+
+.fragancia-card.highlighted .fragancia-card__glow {
+    opacity: 1;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem 1.5rem;
+    }
+
+    .header__logo {
+        font-size: 1.2rem;
+    }
+
+    .header__nav {
+        gap: 1rem;
+    }
+
+    .header__link {
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+    }
+
+    .mapa-section,
+    .fragancias-section,
+    .contacto-section {
+        padding: 4rem 1.5rem;
+    }
+
+    .fragancias-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa__isla-label {
+        font-size: 7px;
+    }
+
+    .mapa__isla-perfume {
+        font-size: 6px;
+    }
+
+    .nota {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .nota__tipo {
+        width: auto;
+    }
+
+    .nota__valor {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .header__nav {
+        display: none;
+    }
+
+    .hero__title {
+        font-size: 2rem;
+    }
+}

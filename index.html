@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumería Islas Canarias</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__logo">Canarias<span class="header__logo-accent">.</span></div>
+        <nav class="header__nav">
+            <a href="#mapa" class="header__link">Mapa</a>
+            <a href="#fragancias" class="header__link">Fragancias</a>
+            <a href="#contacto" class="header__link">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero__bg"></div>
+        <div class="hero__content">
+            <h1 class="hero__title">La esencia de cada isla,<br><span class="hero__title-accent">hecha perfume</span></h1>
+            <p class="hero__subtitle">Siete islas, siete fragancias &mdash; el archipiélago canario en cada nota</p>
+            <a href="#mapa" class="hero__cta">Descubrir</a>
+        </div>
+        <div class="hero__scroll">&#8595;</div>
+    </section>
+
+    <section id="mapa" class="mapa-section">
+        <div class="mapa-section__container">
+            <h2 class="mapa-section__title">Explora las islas</h2>
+            <p class="mapa-section__desc">Haz clic en cada isla para descubrir su fragancia</p>
+
+            <div class="mapa-wrapper">
+                <svg class="mapa" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Mapa real del archipielago canario (dominio publico - Wikimedia Commons) -->
+                    <image href="https://s1.abcstatics.com/abc/www/multimedia/espana/2023/01/08/sentinel-U61181380014mEr-1200x630@abc.png"
+                           x="0" y="72" width="800" height="355"
+                           preserveAspectRatio="xMidYMid meet" />
+
+                    <!-- Islas clickeables (circulos invisibles) -->
+                    <g class="mapa__isla" data-isla="lapalma" transform="translate(90, 221)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="35" />
+                        <text class="mapa__isla-label" x="0" y="50" text-anchor="middle">La Palma</text>
+                        <text class="mapa__isla-perfume" x="0" y="65" text-anchor="middle">Estrella del Norte</text>
+                    </g>
+
+                    <g class="mapa__isla" data-isla="elhierro" transform="translate(73, 386)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="30" />
+                        <text class="mapa__isla-label" x="0" y="45" text-anchor="middle">El Hierro</text>
+                        <text class="mapa__isla-perfume" x="0" y="60" text-anchor="middle">Iron Coast</text>
+                    </g>
+
+                    <g class="mapa__isla" data-isla="lagomera" transform="translate(186, 319)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="32" />
+                        <text class="mapa__isla-label" x="0" y="48" text-anchor="middle">La Gomera</text>
+                        <text class="mapa__isla-perfume" x="0" y="63" text-anchor="middle">Silbo</text>
+                    </g>
+
+                    <g class="mapa__isla" data-isla="tenerife" transform="translate(273, 289)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="40" />
+                        <text class="mapa__isla-label" x="0" y="55" text-anchor="middle">Tenerife</text>
+                        <text class="mapa__isla-perfume" x="0" y="70" text-anchor="middle">Noches del Teide</text>
+                    </g>
+
+                    <g class="mapa__isla" data-isla="grancanaria" transform="translate(422, 345)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="35" />
+                        <text class="mapa__isla-label" x="0" y="55" text-anchor="middle">Gran Canaria</text>
+                        <text class="mapa__isla-perfume" x="0" y="70" text-anchor="middle">Maspalomas</text>
+                    </g>
+
+                    <g class="mapa__isla" data-isla="fuerteventura" transform="translate(655, 262)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="38" />
+                        <text class="mapa__isla-label" x="0" y="55" text-anchor="middle">Fuerteventura</text>
+                        <text class="mapa__isla-perfume" x="0" y="70" text-anchor="middle">Dunas Infinitas</text>
+                    </g>
+
+                    <g class="mapa__isla" data-isla="lanzarote" transform="translate(708, 154)">
+                        <circle class="mapa__isla-hit" cx="0" cy="0" r="32" />
+                        <text class="mapa__isla-label" x="0" y="48" text-anchor="middle">Lanzarote</text>
+                        <text class="mapa__isla-perfume" x="0" y="63" text-anchor="middle">Atardecer de Famara</text>
+                    </g>
+
+                    <g transform="translate(740, 440)" class="mapa__rosa">
+                        <circle cx="0" cy="0" r="20" fill="none" stroke="var(--text)" stroke-width="0.5" opacity="0.3"/>
+                        <circle cx="0" cy="0" r="15" fill="none" stroke="var(--text)" stroke-width="0.5" opacity="0.2"/>
+                        <line x1="0" y1="-18" x2="0" y2="18" stroke="var(--text)" stroke-width="0.5" opacity="0.3"/>
+                        <line x1="-18" y1="0" x2="18" y2="0" stroke="var(--text)" stroke-width="0.5" opacity="0.3"/>
+                        <text x="0" y="-24" text-anchor="middle" fill="var(--text)" font-size="8" opacity="0.4">N</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="fragancias" class="fragancias-section">
+        <div class="fragancias-section__container">
+            <h2 class="fragancias-section__title">Nuestras fragancias</h2>
+
+            <div class="fragancias-grid" id="fraganciasGrid">
+
+                <article class="fragancia-card" data-isla="lapalma">
+                    <div class="fragancia-card__visual" style="--card-color: #2d5a27; --card-glow: rgba(45,90,39,0.3); --card-img: url('https://picsum.photos/id/857/600/400');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">La Palma</span>
+                        <h3 class="fragancia-card__nombre">Estrella del Norte</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">Bosques milenarios de pino canario y cielos estrellados en el Roque de los Muchachos. La isla verde donde la tierra besa el cosmos, donde el aroma de la resina se funde con la luz de las estrellas.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Eucalipto, brisa atlántica</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Pino canario, jazmín estrella</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Almizcle, maderas nobles, resina</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="fragancia-card" data-isla="elhierro">
+                    <div class="fragancia-card__visual" style="--card-color: #0a4c6b; --card-glow: rgba(10,76,107,0.3); --card-img: url('https://picsum.photos/id/16/600/400');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">El Hierro</span>
+                        <h3 class="fragancia-card__nombre">Iron Coast</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">Costa salvaje bañada por el Atlántico, donde el hierro de la tierra se encuentra con el poder del mar. La isla más sostenible del mundo, un refugio de naturaleza pura donde el océano esculpe acantilados de leyenda.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Salitre, cítricos marinos</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Higuera, lavanda volcánica</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Piedra negra, cuero, ámbar</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="fragancia-card" data-isla="lagomera">
+                    <div class="fragancia-card__visual" style="--card-color: #4a6b3a; --card-glow: rgba(74,107,58,0.3); --card-img: url('https://picsum.photos/id/316/600/400');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">La Gomera</span>
+                        <h3 class="fragancia-card__nombre">Silbo</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">Laurisilva milenaria envuelta en niebla mágica en el Parque Nacional de Garajonay. El lenguaje silbado que cruza los barrancos como un secreto ancestral. Un bosque de cuento donde el tiempo se detiene entre laureles y musgo.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Helecho, rocío, niebla</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Laurel real, musgo, violeta</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Madera húmeda, sándalo, resina</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="fragancia-card" data-isla="tenerife">
+                    <div class="fragancia-card__visual" style="--card-color: #8b4513; --card-glow: rgba(139,69,19,0.3); --card-img: url('https://picsum.photos/id/15/600/400');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">Tenerife</span>
+                        <h3 class="fragancia-card__nombre">Noches del Teide</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">El imponente Teide se alza bajo un manto de estrellas. La montaña sagrada de los guanches, vigía eterna del archipiélago. Una noche mágica donde el volcán exhala calor y el cielo regala constelaciones infinitas.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Piedra volcánica, hierbas de cumbre</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Retama del Teide, lavanda, miel</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Almizcle caliente, cuero, humo</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="fragancia-card" data-isla="grancanaria">
+                    <div class="fragancia-card__visual" style="--card-color: #d4a843; --card-glow: rgba(212,168,67,0.3); --card-img: url('https://picsum.photos/id/29/600/400');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">Gran Canaria</span>
+                        <h3 class="fragancia-card__nombre">Maspalomas</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">Dunas doradas que se funden con el océano Atlántico. El sol eterno baña la isla continente, donde la vibrante energía de la vida se encuentra con la serenidad del desierto junto al mar.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Azahar, brisa salada</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Arena cálida, jazmín, dátil</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Ámbar, vainilla, almizcle</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="fragancia-card" data-isla="fuerteventura">
+                    <div class="fragancia-card__visual" style="--card-color: #1a3a5c; --card-glow: rgba(26,58,92,0.3); --card-img: url('https://www.barcelo.com/guia-turismo/wp-content/uploads/2019/12/dunas-maspalomas.jpg');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">Fuerteventura</span>
+                        <h3 class="fragancia-card__nombre">Dunas Infinitas</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">El viento alisio esculpe playas que se pierden en el horizonte. La libertad absoluta entre el desierto y el mar, donde el alma se expande como las dunas infinitas del Parque Natural de Corralejo.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Aloe vera, sal marina, viento</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Higo picón, tabaiba, brisa</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Madera flotante, ámbar gris, almizcle</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="fragancia-card" data-isla="lanzarote">
+                    <div class="fragancia-card__visual" style="--card-color: #2c2c2c; --card-glow: rgba(204,51,0,0.2); --card-img: url('https://picsum.photos/id/669/600/400');">
+                        <div class="fragancia-card__glow"></div>
+                        <span class="fragancia-card__isla">Lanzarote</span>
+                        <h3 class="fragancia-card__nombre">Atardecer de Famara</h3>
+                    </div>
+                    <div class="fragancia-card__info">
+                        <p class="fragancia-card__tema">El sol se funde con el Atlántico tras las majestuosas montañas de Famara. La isla de fuego y arte, donde César Manrique eternizó la belleza volcánica y el atardecer pinta el cielo de magia cada tarde.</p>
+                        <div class="fragancia-card__notas">
+                            <div class="nota"><span class="nota__tipo">Salida</span><span class="nota__valor">Sal, brisa atlántica, cardón</span></div>
+                            <div class="nota"><span class="nota__tipo">Corazón</span><span class="nota__valor">Tuno, lava, miel de palma</span></div>
+                            <div class="nota"><span class="nota__tipo">Fondo</span><span class="nota__valor">Madera carbonizada, cuero, resina</span></div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto-section">
+        <div class="contacto-section__container">
+            <h2 class="contacto-section__title">Contacto</h2>
+            <p class="contacto-section__desc">¿Quieres saber más sobre nuestras fragancias? Escríbenos.</p>
+            <form class="contacto-form">
+                <div class="contacto-form__group">
+                    <input type="text" class="contacto-form__input" placeholder="Nombre" required>
+                </div>
+                <div class="contacto-form__group">
+                    <input type="email" class="contacto-form__input" placeholder="Email" required>
+                </div>
+                <div class="contacto-form__group">
+                    <textarea class="contacto-form__textarea" placeholder="Mensaje" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="contacto-form__btn">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">Perfumería Canarias &copy; 2026 &mdash; La esencia de cada isla, hecha perfume</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <div class="modal__bar" id="modalBar"></div>
+            <div class="modal__body">
+                <span class="modal__isla" id="modalIsla"></span>
+                <h3 class="modal__nombre" id="modalNombre"></h3>
+                <p class="modal__tema" id="modalTema"></p>
+                <div class="modal__notas" id="modalNotas"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
